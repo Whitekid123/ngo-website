@@ -14,6 +14,23 @@
 <link rel="stylesheet" href="./editorial.css">
 <link rel="stylesheet" href="./cinematic.css">
 <script src="./site.js" defer></script>
+<script src="./assets/enquiries.js" defer></script>
+<style>
+.contact-form, .contact-form :is(fieldset,label,input,select,textarea) { min-width:0 }
+.contact-form fieldset { border:0; margin:0; padding:0 }
+.contact-form h2 { font-size:clamp(2.2rem,4.5vw,5rem); overflow-wrap:anywhere }
+.contact-form .check { display:flex; gap:10px; line-height:1.45; font-weight:500 }
+.check input { flex:0 0 19px; min-height:19px; height:19px; margin:1px 0 0; accent-color:var(--deep-forest) }
+#draft-note, #enquiry-status { font-size:.9rem; margin:12px 0 }
+@media(min-width:880px) {
+ .contact-heading { position:sticky; top:0; align-self:start }
+}
+@media(max-width:879px) {
+ .contact-scene { grid-template-columns:1fr }
+ .contact-heading img { display:none }
+ .contact-form .form-grid { grid-template-columns:1fr; gap:0 }
+}
+</style>
 </head>
 <body class="interior contact-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,13 +45,51 @@
 <main id="main">
 <section class="shell contact-scene">
   <div class="contact-heading"><p class="edition-label">Contact VEWF</p><h1>Contact <em>Victoria.</em></h1><p>Port Harcourt, Rivers State, Nigeria.</p><img src="./assets/editorial/market-detail.webp" alt="" loading="lazy"></div>
-  <div class="contact-form"><h2>Prepare an enquiry.</h2><p>This preview downloads your draft. VEWF will publish contact details when its public inbox is confirmed.</p><form id="enquiry-form">
-<div class="form-grid"><label>Your name <input name="contact" autocomplete="name" maxlength="120" required></label><label>Email <input name="email" type="email" autocomplete="email" maxlength="180" required></label></div>
-<label>What is your enquiry about? <select name="interest"><option>General enquiry</option><option>Programmes</option><option>Volunteering</option><option>Grants and partnerships</option><option>Press and resources</option></select></label>
-<label>Message <textarea name="message" rows="5" maxlength="1600" required></textarea></label>
-<button class="action" type="submit">Download enquiry draft </button>
-<p id="enquiry-status" role="status"></p>
-</form></div>
+  <div class="contact-form">
+    <h2 id="draft-title">Enquiry draft.</h2>
+    <p>Save a text file on your device. VEWF won’t receive your details. We’ll publish our email address here once it’s confirmed.</p>
+    <noscript><p>Enable JavaScript to prepare a draft on this device.</p></noscript>
+    <form id="local-draft" method="post" aria-labelledby="draft-title" hidden>
+      <fieldset id="draft-fields" disabled>
+        <label>What is your enquiry about?
+          <select name="interest">
+            <option>General enquiry</option><option>Programmes</option><option>Volunteering</option>
+            <option>Grants and partnerships</option><option>Press and resources</option>
+          </select>
+        </label>
+        <p id="draft-note" role="status"></p>
+        <div class="form-grid">
+          <label><span id="name-label">Full name</span><input name="contact" autocomplete="name" maxlength="120" required></label>
+          <label><span id="email-label">Email</span><input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+        </div>
+        <fieldset data-kind="general" disabled hidden>
+          <label>Organisation (optional)<input name="organisation" maxlength="160" autocomplete="organization"></label>
+          <label>Phone (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+          <label>Message<textarea name="message" rows="5" maxlength="1600" required></textarea></label>
+        </fieldset>
+        <fieldset data-kind="volunteer" disabled hidden>
+          <div class="form-grid">
+            <label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label>
+            <label>Phone (optional)<input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+          </div>
+          <label>What interests or skills would you bring?<input name="skills" maxlength="300" required></label>
+          <label>When could you volunteer?<input name="availability" maxlength="200" required></label>
+          <label>Describe your experience, including any informal work.<textarea name="experience" rows="4" maxlength="1600" required></textarea></label>
+          <label class="check"><input type="checkbox" name="safeguarding" required>I agree to follow VEWF’s safeguarding requirements before working with children or adults at risk.</label>
+        </fieldset>
+        <fieldset data-kind="partnership" disabled hidden>
+          <label>Organisation name<input name="organisation" autocomplete="organization" maxlength="160" required></label>
+          <label>Website (optional, including https://)<input type="url" name="website" maxlength="400" autocomplete="url"></label>
+          <label>Sector<input name="sector" maxlength="120" required></label>
+          <label>What kind of partnership are you proposing?<input name="partnership" maxlength="180" required></label>
+          <label>What would we do together, and who would benefit?<textarea name="proposal" rows="5" maxlength="2200" required></textarea></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="acknowledgement" required>I understand this file will contain my personal details and I’ll keep it private.</label>
+        <button class="ticket" type="submit">Download draft<i aria-hidden="true"></i></button>
+        <p id="enquiry-status" role="status"></p>
+      </fieldset>
+    </form>
+  </div>
 </section>
 </main>
 <footer class="site-footer">
@@ -44,7 +99,7 @@
       <nav aria-label="Footer"><a href="./about.html">About</a><a href="./programmes/">Programmes</a><a href="./projects.html">Projects &amp; Impact</a><a href="./updates.html">News &amp; Resources</a><a href="./contact.html" aria-current="page">Contact</a><a href="./get-involved.html">Get Involved</a></nav>
       <a class="text-link" href="#top">Back to top</a>
     </div>
-    <div class="footer-bottom">© 2026 Victoria Educational and Welfare Foundation</div>
+    <div class="footer-bottom"><p>Empowering People. Transforming Communities.</p><p><a href="./about.html#governance">Governance</a> · <a href="./impact.html">Impact reporting</a> · <a href="./photography.html">Image credits</a></p>© 2026 Victoria Educational and Welfare Foundation</div>
   </div>
 </footer>
 

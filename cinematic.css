@@ -673,3 +673,25 @@ main :is(h1,h2,strong) em,.cinema .cover-title em{
 @media(min-width:801px) and (max-width:1100px){
  .split-landing h1,.contact-heading h1{font-size:7vw}
 }
+
+/* Keep keyboard focus visible inside short mobile menus and photo covers. */
+@media (max-width:830px){
+  .header-inner nav.is-open{max-height:calc(100dvh - 80px);overflow-y:auto}
+  .header-inner nav a{display:flex;align-items:center;min-height:44px}
+}
+:is(.cinema,.feature-cover,.contact-heading,.split-landing,.foundation-editorial) :focus-visible{
+  outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #10271f
+}
+.orbit:not(.is-animated) .orbit-control{display:block}
+@media(max-width:850px){
+  .orbit:not(.is-animated) .orbit-stage{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .orbit:not(.is-animated) .orbit-card{display:block}
+  .orbit:not(.is-animated) .orbit-card figcaption{display:none}
+  .orbit:not(.is-animated) .orbit-card img{height:95%}
+}
+.concept-action{flex-wrap:wrap;align-items:center;gap:10px}
+.resource-entry{gap:12px}
+.resource-entry span{flex-shrink:0}
+.footer-bottom p{margin-bottom:12px}
+.footer-bottom a{text-underline-offset:4px;display:inline-block;padding-block:6px}
+.resource-grid hr{border:none;border-top:1px solid var(--hairline);margin-block:24px}

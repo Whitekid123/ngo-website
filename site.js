@@ -7,6 +7,16 @@ function setMenu(open) {
 }
 
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+function dismissOutsideMenu(event) {
+  if (navigation.classList.contains('is-open') &&
+      !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+    setMenu(false);
+  }
+}
+document.addEventListener('focusin', dismissOutsideMenu);
+document.addEventListener('pointerdown', dismissOutsideMenu);
+matchMedia('(max-width: 830px)').addEventListener('change', () => setMenu(false));
+
 navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
@@ -16,36 +26,6 @@ document.addEventListener('keydown', (event) => {
     menuButton.focus();
   }
 });
-
-const enquiry = document.getElementById('enquiry-form');
-if (enquiry) {
-  const interest = enquiry.elements.interest;
-  const requested = new URLSearchParams(location.search).get('interest');
-  if (Array.from(interest.options).some((option) => option.value === requested)) {
-    interest.value = requested;
-  }
-
-  enquiry.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const values = new FormData(enquiry);
-    const text = [
-      'Enquiry for Victoria Educational and Welfare Foundation', '',
-      'Contact: ' + values.get('contact').trim(),
-      'Email: ' + values.get('email').trim(),
-      'Interest: ' + values.get('interest'), '',
-      values.get('message').trim(), '',
-    ].join('\n');
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'VEWF-enquiry.txt';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    document.getElementById('enquiry-status').textContent = 'Draft downloaded to your device.';
-  });
-}
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   if ('IntersectionObserver' in window) {
@@ -145,7 +125,9 @@ if (chapterControls) {
 
 const orbit = document.querySelector('.orbit');
 const reduceOrbitMotion = matchMedia('(prefers-reduced-motion: reduce)');
-if (orbit && !reduceOrbitMotion.matches) {
+if (orbit) {
+  // Short landscape screens cannot fit the sticky controls and the ring together.
+  const compactOrbit = matchMedia('(max-height: 599px)');
   const stage = orbit.querySelector('.orbit-stage');
   const sticky = orbit.querySelector('.orbit-sticky');
   const controls = orbit.querySelector('.orbit-switch');
@@ -163,6 +145,7 @@ if (orbit && !reduceOrbitMotion.matches) {
 
   function renderOrbit() {
     frame = 0;
+    if (!orbit.classList.contains('is-animated')) return;
     const { top, travel } = measure();
     const percent = Math.min(1, Math.max(0, (window.scrollY - top) / travel));
     const position = percent * (links.length - 1);
@@ -195,21 +178,28 @@ if (orbit && !reduceOrbitMotion.matches) {
     window.scrollTo({ top: top + travel * index / (links.length - 1), behavior: 'smooth' });
   }
 
-  orbit.classList.add('is-animated');
-  action.hidden = false;
-  controls.hidden = false;
+  function updateOrbitMode() {
+    const useRing = !reduceOrbitMotion.matches && !compactOrbit.matches;
+    orbit.classList.toggle('is-animated', useRing);
+    action.hidden = controls.hidden = !useRing;
+    if (useRing) {
+      window.addEventListener('scroll', scheduleOrbit, { passive: true });
+      window.addEventListener('resize', scheduleOrbit);
+      scheduleOrbit();
+    } else {
+      window.removeEventListener('scroll', scheduleOrbit);
+      window.removeEventListener('resize', scheduleOrbit);
+      links[active]?.removeAttribute('aria-current');
+      active = -1;
+    }
+  }
+  reduceOrbitMotion.addEventListener('change', updateOrbitMode);
+  compactOrbit.addEventListener('change', updateOrbitMode);
+  updateOrbitMode();
   controls.addEventListener('click', (event) => {
     const button = event.target.closest('[data-orbit-step]');
     if (button) advance(Number(button.dataset.orbitStep));
   });
-  window.addEventListener('scroll', scheduleOrbit, { passive: true });
-  window.addEventListener('resize', scheduleOrbit);
-  reduceOrbitMotion.addEventListener('change', (event) => {
-    orbit.classList.toggle('is-animated', !event.matches);
-    action.hidden = controls.hidden = event.matches;
-    scheduleOrbit();
-  });
-  scheduleOrbit();
 }
 
 const cinema = document.querySelector('.cinema-image');
