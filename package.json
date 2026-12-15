@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/threshold.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/threshold.js"
+    "build": "esbuild src/threshold.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/threshold.js",
+    "build:vercel": "npm run build && node src/build-static.mjs"
   },
   "dependencies": {
     "three": "0.183.2"
