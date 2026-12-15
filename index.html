@@ -9,9 +9,10 @@
 <title>Home | Victoria Educational and Welfare Foundation</title>
 <link rel="icon" href="./assets/mark.webp">
 <link rel="preload" href="./assets/editorial/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/editorial/education.webp" as="image">
+<link rel="preload" href="./assets/cinematic/courtyard.webp" as="image">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./editorial.css">
+<link rel="stylesheet" href="./cinematic.css">
 <script src="./site.js" defer></script>
 </head>
 <body class="home">
@@ -25,17 +26,43 @@
   </div>
 </header>
 <main id="main">
-<section class="masthead shell" aria-labelledby="home-heading">
-  <div class="masthead-title">
-    <p class="edition-label">Port Harcourt, Nigeria</p>
-    <h1 id="home-heading">A fairer chance<span>.</span></h1>
+
+<section class="cinema" aria-labelledby="home-heading">
+  <div class="cinema-image" aria-hidden="true">
+    <img src="./assets/cinematic/courtyard.webp" alt="" width="1600" height="1000" fetchpriority="high">
   </div>
-  <div class="masthead-intro">
-    <p>Victoria Educational and Welfare Foundation is developing education, welfare and skills programmes with communities in Nigeria.</p>
-    <a class="press-link" href="./programmes/">Explore our programmes <span class="press-mark" aria-hidden="true"></span></a>
+  <div class="shell cinema-copy">
+    <p class="edition-label">A foundation in Port Harcourt, Nigeria</p>
+    <h1 id="home-heading">A fairer<br><em>chance.</em></h1>
+    <p>Education. Welfare. Opportunity. Victoria Educational and Welfare Foundation is building programmes alongside communities in Nigeria.</p>
+    <a class="ticket" href="#programme-wheel">Explore the programmes<i aria-hidden="true"></i></a>
+  </div>
+  <a class="cinema-credit" href="./photography.html">Concept scene · Credits</a>
+</section>
+<section class="orbit" id="programme-wheel" aria-labelledby="orbit-title">
+  <div class="orbit-sticky">
+    <header class="shell orbit-head">
+      <div><p class="edition-label">Explore VEWF</p><h2 id="orbit-title">Seven programmes.</h2></div>
+      <a class="plain-link" href="./programmes/">View the directory</a>
+    </header>
+    <div class="orbit-window" aria-hidden="true"><div class="orbit-stage"><figure class="orbit-card theme-amber" style="--angle:0.000deg">
+<img src="./assets/editorial/learning.webp" alt="" loading="lazy"><figcaption>Education</figcaption></figure><figure class="orbit-card theme-olive" style="--angle:51.429deg">
+<img src="./assets/editorial/welfare.webp" alt="" loading="lazy"><figcaption>Welfare</figcaption></figure><figure class="orbit-card theme-rose" style="--angle:102.857deg">
+<img src="./assets/editorial/market-detail.webp" alt="" loading="lazy"><figcaption>Widows’ support</figcaption></figure><figure class="orbit-card theme-blue" style="--angle:154.286deg">
+<img src="./assets/editorial/youth.webp" alt="" loading="lazy"><figcaption>Youth</figcaption></figure><figure class="orbit-card theme-violet" style="--angle:205.714deg">
+<img src="./assets/threshold.webp" alt="" loading="lazy"><figcaption>Entrepreneurship</figcaption></figure><figure class="orbit-card theme-mint" style="--angle:257.143deg">
+<img src="./assets/editorial/digital.webp" alt="" loading="lazy"><figcaption>Digital literacy</figcaption></figure><figure class="orbit-card theme-rust" style="--angle:308.571deg">
+<img src="./assets/editorial/community.webp" alt="" loading="lazy"><figcaption>Community</figcaption></figure></div></div>
+    <div class="shell orbit-control">
+      <div class="orbit-switch" aria-label="Turn the programme ring" hidden>
+        <button type="button" data-orbit-step="-1" aria-label="Previous programme"><i aria-hidden="true"></i></button>
+        <button type="button" data-orbit-step="1" aria-label="Next programme"><i aria-hidden="true"></i></button>
+      </div>
+      <nav class="orbit-links" aria-label="Browse programmes"><a href="./programmes/educational-empowerment.html" class="orbit-choice" data-orbit-choice="0">Education</a><a href="./programmes/welfare-support.html" class="orbit-choice" data-orbit-choice="1">Welfare</a><a href="./programmes/support-for-widows.html" class="orbit-choice" data-orbit-choice="2">Widows’ support</a><a href="./programmes/youth-empowerment.html" class="orbit-choice" data-orbit-choice="3">Youth</a><a href="./programmes/tech-entrepreneurship.html" class="orbit-choice" data-orbit-choice="4">Entrepreneurship</a><a href="./programmes/digital-literacy.html" class="orbit-choice" data-orbit-choice="5">Digital literacy</a><a href="./programmes/community-development.html" class="orbit-choice" data-orbit-choice="6">Community</a></nav>
+      <a class="ticket orbit-open" href="./programmes/educational-empowerment.html" hidden>Open Education<i aria-hidden="true"></i></a>
+    </div>
   </div>
 </section>
-
 <section class="shell" aria-label="Explore our work">
   <div class="feature">
     <div class="feature-media" id="chapter-visual">
