@@ -62,7 +62,68 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
-if (document.querySelector('.hero-art') && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    && !navigator.connection?.saveData) {
-  import('./assets/threshold.js').catch(() => {});
+const sculpture = document.querySelector('.hero-art');
+if (sculpture && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const loadSculpture = () => import('./assets/threshold.js').catch(() => {});
+  if ('IntersectionObserver' in window) {
+    const nearViewport = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearViewport.disconnect();
+      loadSculpture();
+    }, { rootMargin: '220px' });
+    nearViewport.observe(sculpture);
+  } else {
+    loadSculpture();
+  }
+}
+
+const chapterControls = document.querySelector('.chapter-controls');
+if (chapterControls) {
+  const buttons = Array.from(chapterControls.querySelectorAll('[data-chapter-button]'));
+  const photos = Array.from(document.querySelectorAll('[data-chapter-photo]'));
+  const stories = Array.from(document.querySelectorAll('[data-chapter-story]'));
+  let chapter = 'education';
+  let request = 0;
+
+  async function showChapter(next) {
+    const requested = ++request;
+    if (next === chapter) return;
+    const incoming = photos.find((photo) => photo.dataset.chapterPhoto === next);
+    const image = incoming.querySelector('img');
+    image.loading = 'eager';
+    try {
+      await image.decode();
+    } catch {
+      // The selected story remains available if its photo cannot be decoded.
+    }
+    if (requested !== request) return;
+
+    chapter = next;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.chapterButton === next));
+    }
+    for (const photo of photos) {
+      const active = photo === incoming;
+      photo.hidden = !active;
+      photo.classList.toggle('chapter-enter', active);
+    }
+    for (const story of stories) {
+      const active = story.dataset.chapterStory === next;
+      story.hidden = !active;
+      story.classList.toggle('chapter-enter', active);
+    }
+  }
+
+  chapterControls.hidden = false;
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => showChapter(button.dataset.chapterButton));
+    button.addEventListener('keydown', (event) => {
+      const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!offset) return;
+      event.preventDefault();
+      const next = buttons[(index + offset + buttons.length) % buttons.length];
+      next.focus();
+      showChapter(next.dataset.chapterButton);
+    });
+  });
 }
