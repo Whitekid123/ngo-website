@@ -114,6 +114,21 @@ if (chapterControls) {
     }
   }
 
+  const cover = chapterControls.closest('.cinema');
+  let start;
+  cover.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  cover.addEventListener('touchend', e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(48, Math.abs(end.clientY - start.clientY) * 1.6)) {
+      const index = buttons.findIndex(b => b.dataset.chapterButton === chapter);
+      showChapter(buttons[(index - Math.sign(dx) + buttons.length) % buttons.length].dataset.chapterButton);
+    }
+    start = null;
+  }, {passive:true});
   chapterControls.hidden = false;
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => showChapter(button.dataset.chapterButton));
@@ -156,6 +171,8 @@ if (orbit && !reduceOrbitMotion.matches) {
     const selected = Math.round(position);
     if (selected !== active) {
       active = selected;
+      const colour = getComputedStyle(stage.children[active]).getPropertyValue('--theme');
+      orbit.style.setProperty('--chapter-ink', colour);
       const link = links[active];
       for (const item of links) {
         if (item === link) item.setAttribute('aria-current', 'true');
@@ -209,4 +226,34 @@ if (cinema && !matchMedia('(prefers-reduced-motion: reduce)').matches && !naviga
   }, { once: true });
   cinema.append(video);
   video.play().catch(() => video.remove());
+}
+
+// Reveal each spread once, keeping the document readable without scripting.
+if (!reduceOrbitMotion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('in-view');
+      reveal.unobserve(target);
+    }
+  }, {rootMargin:'0px 0px -4% 0px'});
+  document.querySelectorAll('.project-photo, .project-text, .foundation-inner>div:first-child, .participate-grid>div, .catalogue-card, .related-card, .mission-grid section, .pilot-grid>div, .plan-core>div, .resource-entry, .involvement-grid article, .orbit-head h2').forEach(item=>reveal.observe(item));
+}
+
+const filterBar = document.querySelector('.directory-filter');
+if (filterBar) {
+  const grid = document.querySelector('.catalogue-grid');
+  filterBar.hidden = false;
+  filterBar.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const focus = choice.dataset.focus;
+    for (const button of filterBar.children) {
+      button.setAttribute('aria-pressed', String(choice === button));
+    }
+    grid.classList.toggle('filtered', Boolean(focus));
+    for (const card of grid.children) {
+      card.hidden = Boolean(focus) && !card.dataset.focuses.split(' ').includes(focus);
+    }
+  });
 }

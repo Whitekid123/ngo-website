@@ -27,23 +27,29 @@
 </header>
 <main id="main">
 
-<section class="cinema" aria-labelledby="home-heading">
-  <div class="cinema-image" aria-hidden="true">
-    <img src="./assets/cinematic/courtyard.webp" alt="" width="1600" height="1000" fetchpriority="high">
-  </div>
-  <div class="shell cinema-copy">
-    <p class="edition-label">A foundation in Port Harcourt, Nigeria</p>
-    <h1 id="home-heading">A fairer<br><em>chance.</em></h1>
-    <p>Education. Welfare. Opportunity. Victoria Educational and Welfare Foundation is building programmes alongside communities in Nigeria.</p>
-    <a class="ticket" href="#programme-wheel">Explore the programmes<i aria-hidden="true"></i></a>
-  </div>
-  <a class="cinema-credit" href="./photography.html">Concept scene · Credits</a>
+<section class="cinema" aria-label="Foundation stories">
+<div data-chapter-photo="education" class="backdrop cinema-image" aria-hidden="true"><img src="./assets/cinematic/courtyard.webp" alt="" fetchpriority=high></div>
+<div data-chapter-photo="welfare" class="backdrop " aria-hidden="true" hidden><img src="./assets/editorial/welfare.webp" alt="" loading=lazy></div>
+<div data-chapter-photo="community" class="backdrop " aria-hidden="true" hidden><img src="./assets/editorial/community.webp" alt="" loading=lazy></div>
+<div class="shell cinema-copy" aria-live="polite"><div data-chapter-story="education" >
+ <p class="edition-label">Port Harcourt · Nigeria</p>
+ <h1 id="home-heading" class="cover-title"><span>Beyond the</span> <em>classroom.</em></h1>
+ <p class="synopsis">In Port Harcourt, we’re planning ways to help children stay in school, families cover essentials and young people find work.</p>
+ <a class="ticket" href="#programme-wheel">Explore our programmes<i aria-hidden="true"></i></a></div><div data-chapter-story="welfare" hidden>
+ <p class="edition-label">Port Harcourt · Nigeria</p>
+ <h2 class="cover-title"><span>At the</span> <em>market.</em></h2>
+ <p class="synopsis">When money is tight, groceries and school supplies can compete for the same naira. We’re exploring how families could get help with both.</p>
+ <a class="ticket" href="./programmes/welfare-support.html">Our welfare plans<i aria-hidden="true"></i></a></div><div data-chapter-story="community" hidden>
+ <p class="edition-label">Port Harcourt · Nigeria</p>
+ <h2 class="cover-title"><span>Close to</span> <em>home.</em></h2>
+ <p class="synopsis">Which local problem should come first? We want residents to decide that with us before we plan a community project.</p>
+ <a class="ticket" href="./programmes/community-development.html">Community plans<i aria-hidden="true"></i></a></div></div><div class="chapter-controls frames" role="group" aria-label="Choose a story" hidden><button type="button" data-chapter-button="education" aria-pressed="true"><img src="./assets/cinematic/courtyard.webp" alt=""><span>Education</span></button><button type="button" data-chapter-button="welfare" aria-pressed="false"><img src="./assets/editorial/welfare.webp" alt=""><span>Welfare</span></button><button type="button" data-chapter-button="community" aria-pressed="false"><img src="./assets/editorial/community.webp" alt=""><span>Community</span></button></div><a class="cinema-credit" href="./photography.html">Concept scene &amp; photo credits</a>
 </section>
 <section class="orbit" id="programme-wheel" aria-labelledby="orbit-title">
   <div class="orbit-sticky">
     <header class="shell orbit-head">
-      <div><p class="edition-label">Explore VEWF</p><h2 id="orbit-title">Seven programmes.</h2></div>
-      <a class="plain-link" href="./programmes/">View the directory</a>
+      <div><p class="edition-label">Our work</p><h2 id="orbit-title">Seven <em>programmes.</em></h2></div>
+      <a class="plain-link" href="./programmes/">Browse all seven</a>
     </header>
     <div class="orbit-window" aria-hidden="true"><div class="orbit-stage"><figure class="orbit-card theme-amber" style="--angle:0.000deg">
 <img src="./assets/editorial/learning.webp" alt="" loading="lazy"><figcaption>Education</figcaption></figure><figure class="orbit-card theme-olive" style="--angle:51.429deg">
@@ -63,88 +69,14 @@
     </div>
   </div>
 </section>
-<section class="shell" aria-label="Explore our work">
-  <div class="feature">
-    <div class="feature-media" id="chapter-visual">
-      <figure data-chapter-photo="education">
-        <img src="./assets/editorial/education.webp" alt="Three pupils with backpacks walking together along a tree-lined road in Nigeria" width="1280" height="940" fetchpriority="high">
-      </figure>
-      <figure data-chapter-photo="welfare" hidden>
-        <img src="./assets/editorial/welfare.webp" alt="A shopper reaching for oranges at a produce stall" width="1280" height="940" loading="lazy">
-      </figure>
-      <figure data-chapter-photo="community" hidden>
-        <img src="./assets/editorial/community.webp" alt="Guests gathered for a traditional community celebration" width="1280" height="940" loading="lazy">
-      </figure>
-    </div>
-    <div class="feature-copy">
-      <div class="feature-story" id="chapter-story" aria-live="polite">
-        <div data-chapter-story="education">
-          <p class="edition-label">Education</p>
-          <h2>Keep children learning.</h2>
-          <p>We’re developing practical support for children whose learning may be interrupted by school costs.</p>
-          <a class="plain-link" href="./programmes/educational-empowerment.html">Educational empowerment</a>
-        </div>
-        <div data-chapter-story="welfare" hidden>
-          <p class="edition-label">Welfare</p>
-          <h2>Support through hardship.</h2>
-          <p>We’re exploring ways to connect families experiencing hardship with appropriate assistance and referrals.</p>
-          <a class="plain-link" href="./programmes/welfare-support.html">Welfare support</a>
-        </div>
-        <div data-chapter-story="community" hidden>
-          <p class="edition-label">Community</p>
-          <h2>Local priorities come first.</h2>
-          <p>We start by listening to communities and identifying the partners who can help address their priorities.</p>
-          <a class="plain-link" href="./programmes/community-development.html">Community development</a>
-        </div>
-      </div>
-      <div class="chapter-controls" aria-label="Choose a focus area" hidden>
-        <button type="button" data-chapter-button="education" aria-pressed="true" aria-controls="chapter-visual chapter-story">Education</button>
-        <button type="button" data-chapter-button="welfare" aria-pressed="false" aria-controls="chapter-visual chapter-story">Welfare</button>
-        <button type="button" data-chapter-button="community" aria-pressed="false" aria-controls="chapter-visual chapter-story">Community</button>
-      </div>
-    </div>
-  </div>
-  <div class="feature-credit"><a href="./photography.html">Photography credits</a></div>
-</section>
-
-<section class="programmes-editorial" id="programmes" aria-labelledby="programmes-heading">
-  <div class="shell block-space">
-    <div class="editorial-intro">
-      <div><p class="edition-label">Programme directory</p><h2 id="programmes-heading">What we work on.</h2></div>
-      <p>Find out who each programme is for, what’s being planned and whether applications are open.</p>
-    </div>
-    <div class="programme-grid">
-      <a class="programme-tile" href="./programmes/educational-empowerment.html">
-        <figure><img src="./assets/editorial/learning.webp" alt="A person writes in a notebook at a sunlit window" loading="lazy"></figure>
-        <h3>Educational empowerment</h3><p>Helping children whose education is at risk of interruption.</p>
-      </a>
-      <a class="programme-tile" href="./programmes/youth-empowerment.html">
-        <figure><img src="./assets/editorial/youth.webp" alt="A university graduate reads at a library desk" loading="lazy"></figure>
-        <h3>Youth empowerment</h3><p>Practical skills, mentoring and routes into work.</p>
-      </a>
-      <a class="programme-tile" href="./programmes/community-development.html">
-        <figure><img src="./assets/editorial/community.webp" alt="Guests at a community celebration" loading="lazy"></figure>
-        <h3>Community development</h3><p>Working with communities to understand and respond to local priorities.</p>
-      </a>
-    </div>
-    <div class="other-programmes">
-      <a class="plain-link" href="./programmes/welfare-support.html">Welfare support</a>
-      <a class="plain-link" href="./programmes/support-for-widows.html">Support for widows</a>
-      <a class="plain-link" href="./programmes/tech-entrepreneurship.html">Tech entrepreneurship</a>
-      <a class="plain-link" href="./programmes/digital-literacy.html">Digital literacy</a>
-      <a class="plain-link" href="./programmes/">All seven programmes</a>
-    </div>
-  </div>
-</section>
-
 <section class="project-editorial shell block-space" aria-labelledby="project-heading">
   <figure class="project-photo">
     <img src="./assets/editorial/classroom.webp" alt="An empty classroom with rows of desks facing a whiteboard" width="900" height="700" loading="lazy">
   </figure>
   <div class="project-text">
     <p class="edition-label">Proposed education pilot</p>
-    <h2 id="project-heading">Stay in School.</h2>
-    <p>School fees, transport and basic supplies can interrupt a child’s education. This proposed pilot would work with schools and caregivers to find out what’s getting in the way and provide practical support.</p>
+    <h2 id="project-heading">Stay in <em>School.</em></h2>
+    <p>For one pupil, it might be the bus fare. For another, the cost of exercise books. Our proposed pilot would ask families and schools what’s keeping a child out of class and agree on the help that would make a difference.</p>
     <a class="press-link" href="./projects.html#stay-in-school">See the project plan <span class="press-mark" aria-hidden="true"></span></a>
   </div>
 </section>
@@ -153,8 +85,8 @@
   <div class="shell block-space foundation-inner">
     <div>
       <p class="edition-label">About VEWF</p>
-      <h2 id="foundation-heading">Rooted in Rivers State.</h2>
-      <p>We’re a Port Harcourt-based nonprofit. Our aim is to work alongside schools, caregivers and local organisations to build programmes communities can rely on.</p>
+      <h2 id="foundation-heading">Our roots in <em>Rivers State.</em></h2>
+      <p>Victoria Educational and Welfare Foundation is based in Port Harcourt. Our first step is to hear from parents, teachers and local organisations about where families need help most.</p>
       <a class="plain-link" href="./about.html#governance">Our mission and governance</a>
     </div>
     <div class="foundation-visual hero-art" aria-hidden="true">
@@ -164,7 +96,7 @@
 </section>
 
 <section class="participate-editorial shell block-space" aria-labelledby="involved-heading">
-  <h2 id="involved-heading">Get involved.</h2>
+  <h2 id="involved-heading">Get <em>involved.</em></h2>
   <div class="participate-grid">
     <div><h3>Volunteer</h3><p>Share your time or skills as roles become available.</p><a class="plain-link" href="./get-involved.html#volunteer">Volunteering</a></div>
     <div><h3>Partner</h3><p>Work with VEWF on programme design, delivery or funding.</p><a class="plain-link" href="./get-involved.html#partner">Partnerships</a></div>
