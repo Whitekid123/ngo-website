@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Victoria Educational and Welfare Foundation
 
-# Run and deploy your AI Studio app
+Public-facing website prototype for the Victoria Educational and Welfare Foundation in Port Harcourt, Nigeria.
 
-This contains everything you need to run your app locally.
+## Preview locally
 
-View your app in AI Studio: https://ai.studio/apps/b49d1337-bedb-4b27-a4ea-7bec86df3c66
+Run `python -m http.server 3000` from this directory and visit `http://localhost:3000/`. The static site includes its built assets, so a Node installation is only needed to rebuild the animation bundle.
 
-## Run Locally
+## Edit the homepage animation
 
-**Prerequisites:**  Node.js
+The homepage renders the sculpture in the browser using Three.js. The source is in `src/threshold.js`, and the editable Blender model generator is in `src/sculpture.py`.
 
+- Rebuild the JavaScript bundle with `npm ci` followed by `npm run build`.
+- Regenerate the model with `blender --background --python src/sculpture.py`.
+- The static hero artwork loads for visitors on reduced-motion or data-saving settings and when WebGL is unavailable.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Prototype status
+
+Programme availability is displayed on each programme page. Contact and volunteer enquiries generate a draft on the visitor’s device. A verified public inbox and submission backend are needed for live enquiries.
