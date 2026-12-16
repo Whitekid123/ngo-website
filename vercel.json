@@ -1,5 +1,12 @@
 {
   "framework": null,
   "buildCommand": "npm run build:vercel",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/assets/VEWF-Stay-in-School-Concept-Note.pdf",
+      "destination": "/projects/stay-in-school.html",
+      "permanent": false
+    }
+  ]
 }

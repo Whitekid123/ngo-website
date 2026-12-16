@@ -1,3 +1,5 @@
+> Historical planning baseline. [Edition 3](RELEASE.md) supersedes the programme count, project catalogue, contact details and form behaviour below.
+
 # VEWF website | Phase 2 and launch checklist
 
 The prototype is suitable for review. It has no staff login, database, delivery service or production domain. The public-facing preview must stay out of search until launch. Keep private records, infrastructure credentials and personal data outside this repository.

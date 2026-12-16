@@ -1,0 +1,71 @@
+.cinema .cover-title{font-size:min(7.6vw,12.4vh,9rem);line-height:.98;margin-block:18px 22px}
+.cinema .cover-title em{font-size:1.1em}
+.cinema .synopsis{max-width:min(45vw,550px);font-size:clamp(1rem,1.28vw,1.25rem)}
+.hero-choices,.share{display:flex;gap:16px 26px;align-items:center;flex-wrap:wrap}
+.hero-choices .plain-link{color:#fff8e9}
+.scene-caption{position:absolute;right:5%;bottom:calc(9vh + clamp(105px,9vw,165px));width:27%;text-align:right;font:italic 500 clamp(1.4rem,2.5vw,3rem)/1.02 Fraunces,serif;text-shadow:0 2px 10px #04190f}
+.scene-caption .chapter-enter{animation:lift .7s var(--silk)}
+.cinema::after{background:linear-gradient(90deg,#071b16ee,#081d16b0 39%,transparent 85%),linear-gradient(0deg,#061912cf,transparent 55%)}
+.home-purpose em,.v3-intro em{color:#96351d}
+.home-purpose .plain-link,.project-text .ticket{margin-top:22px}
+.closing-band{background:#f5cc80}
+.closing-band h2{font-size:clamp(2rem,4vw,4rem)}
+.closing-band p{margin-bottom:16px}
+.orbit:not(.is-animated) .orbit-stage{grid-template-columns:repeat(4,minmax(0,1fr))}
+.orbit-card figcaption{line-height:1.08}
+.direct{display:grid;gap:0;margin:18px 0}
+.direct a{display:grid;grid-template-columns:7em 1fr;padding:16px 0;gap:4px;border-top:1px solid currentColor;text-decoration:none;overflow-wrap:anywhere}
+.direct a:hover span{text-decoration:underline}
+.site-footer .direct{grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:0}
+.site-footer .direct a{display:block;border-color:#ffffff4f}
+.site-footer .direct b{display:block;color:#ffd280;margin-bottom:6px}
+.site-footer .footer-bottom{margin-top:10px;padding-bottom:36px}
+.quick-chat{position:fixed;right:18px;bottom:14px;border:1px solid #fff9;border-radius:24px;background:#075338;color:white;padding:10px 17px;font-size:.85rem;text-decoration:none;z-index:4;box-shadow:0 4px 14px #07181230}
+.quick-chat:hover{background:#113124}
+.v3-intro{padding-block:clamp(44px,6vw,92px)}
+.v3-intro h1{font-size:clamp(3rem,7.9vw,9rem);line-height:1;margin-block:14px 22px;max-width:17ch;text-wrap:balance}
+.v3-intro>p:last-child,.paths p,.questions p{max-width:54ch;font-size:clamp(1rem,1.35vw,1.23rem);line-height:1.55}
+.paths,.questions,.discovery{padding-bottom:80px}
+.paths section,.questions details,.discovery article,.share{border-top:1px solid #9cae9f;padding-block:26px}
+.paths section{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.paths section h2{font-size:clamp(2rem,4.2vw,5rem);line-height:1}
+.paths section p,.questions p{margin-bottom:16px}
+.questions summary,.discovery article a{font:650 clamp(1.4rem,2.3vw,2.7rem)/1.1 var(--display);cursor:pointer}
+.questions details[open] summary{margin-bottom:16px}
+.share button,.discovery button[type=reset]{background:none;border:none;text-decoration:underline;color:inherit;padding:8px 0}
+.share span{overflow-wrap:anywhere}
+.discovery form{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+.discovery label:first-child{flex:auto}
+.discovery label{display:grid;gap:7px}
+.discovery input,.discovery select{height:52px;background:#fffaf0}
+.discovery [role=status]{padding-block:22px}
+.discovery article p{max-width:64ch;margin-top:12px}
+@media(min-width:831px) and (max-width:1100px){
+.header-inner{gap:10px;grid-template-columns:auto 1fr auto}
+.header-inner nav{gap:10px;justify-content:center}
+.header-inner nav a,.header-cta{font-size:.77rem}
+}
+@media(max-width:960px){
+ .site-footer .direct{grid-template-columns:1fr 1fr;gap:10px}
+ .direct a{grid-template-columns:1fr}
+ .quick-chat{display:none}
+}
+@media(max-width:800px){
+ .cinema .cover-title{font-size:10.3vw}
+ .cinema .synopsis{max-width:35em;font-size:.97rem}
+ .cinema-copy{padding-block:120px 208px}
+ .scene-caption{left:5%;right:auto;width:90%;text-align:left;bottom:151px;font-size:1.28rem}
+ .cinema:after{background:linear-gradient(180deg,#051d17be,#061f18a6 54%,#041913ee)}
+ .hero-choices{gap:8px 14px}
+ .hero-choices .plain-link{font-size:.85rem}
+ .cinema .ticket{gap:8px;padding:6px 10px;font-size:.8rem}
+ .paths section,.site-footer .direct{grid-template-columns:1fr;gap:8px}
+ .site-footer .direct a{padding-block:10px}
+ .discovery label{width:100%}
+}
+@media(max-width:370px){.scene-caption{bottom:132px}.cinema-copy{padding-top:100px}.cinema .ticket i{display:none}.v3-intro h1{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){.scene-caption .chapter-enter{animation:none}}
+@media(min-width:961px){.cinema-credit{right:155px;bottom:23px}}
+@media(max-width:620px){.orbit.is-animated .orbit-sticky{align-content:center;min-height:94svh}}
+@media(max-height:690px) and (max-width:620px){.orbit.is-animated .orbit-window{height:235px}}
+@media print{.quick-chat,.share{display:none}}

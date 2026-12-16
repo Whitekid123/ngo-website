@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./editorial.css">
 <link rel="stylesheet" href="./cinematic.css">
 <script src="./site.js" defer></script>
+<link rel="stylesheet" href="./assets/v3.css">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +22,7 @@
   <div class="header-inner shell">
     <a class="brand" href="./" aria-label="Victoria Educational and Welfare Foundation home"><img src="./assets/mark.webp" width="43" height="43" alt=""><span><strong>Victoria</strong><small>Educational &amp; Welfare<br>Foundation</small></span></a>
     <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu <span aria-hidden="true"></span></button>
-    <nav id="site-nav" aria-label="Main"><a href="./about.html">About</a><a href="./programmes/">Programmes</a><a href="./projects.html">Projects &amp; Impact</a><a href="./updates.html">News &amp; Resources</a><a href="./contact.html">Contact</a><a class="mobile-involved" href="./get-involved.html">Get Involved</a></nav>
+    <nav id="site-nav" aria-label="Main"><a href="./about.html">About</a><a href="./programmes/">Programmes</a><a href="./projects.html">Projects &amp; Impact</a><a href="./updates.html">News &amp; Resources</a><a href="./contact.html">Contact</a><a class="mobile-involved" href="./get-involved.html">Get Involved</a><a href="./search.html" class="search-nav">Search</a></nav>
     <a class="header-cta" href="./get-involved.html">Get involved</a>
   </div>
 </header>
@@ -31,89 +32,66 @@
 <div data-chapter-photo="education" class="backdrop cinema-image" aria-hidden="true"><img src="./assets/cinematic/courtyard.webp" alt="" fetchpriority=high></div>
 <div data-chapter-photo="welfare" class="backdrop " aria-hidden="true" hidden><img src="./assets/editorial/welfare.webp" alt="" loading=lazy></div>
 <div data-chapter-photo="community" class="backdrop " aria-hidden="true" hidden><img src="./assets/editorial/community.webp" alt="" loading=lazy></div>
-<div class="shell cinema-copy" aria-live="polite"><div data-chapter-story="education" >
- <p class="edition-label">Port Harcourt · Nigeria</p>
- <h1 id="home-heading" class="cover-title"><span>Beyond the</span> <em>classroom.</em></h1>
- <p class="synopsis">In Port Harcourt, we’re planning ways to help children stay in school, families cover essentials and young people find work.</p>
- <a class="ticket" href="#programme-wheel">Explore our programmes<i aria-hidden="true"></i></a></div><div data-chapter-story="welfare" hidden>
- <p class="edition-label">Port Harcourt · Nigeria</p>
- <h2 class="cover-title"><span>At the</span> <em>market.</em></h2>
- <p class="synopsis">When money is tight, groceries and school supplies can compete for the same naira. We’re exploring how families could get help with both.</p>
- <a class="ticket" href="./programmes/welfare-support.html">Our welfare plans<i aria-hidden="true"></i></a></div><div data-chapter-story="community" hidden>
- <p class="edition-label">Port Harcourt · Nigeria</p>
- <h2 class="cover-title"><span>Close to</span> <em>home.</em></h2>
- <p class="synopsis">Which local problem should come first? We want residents to decide that with us before we plan a community project.</p>
- <a class="ticket" href="./programmes/community-development.html">Community plans<i aria-hidden="true"></i></a></div></div><div class="chapter-controls frames" role="group" aria-label="Choose a story" hidden><button type="button" data-chapter-button="education" aria-pressed="true"><img src="./assets/cinematic/courtyard.webp" alt=""><span>Education</span></button><button type="button" data-chapter-button="welfare" aria-pressed="false"><img src="./assets/editorial/welfare.webp" alt=""><span>Welfare</span></button><button type="button" data-chapter-button="community" aria-pressed="false"><img src="./assets/editorial/community.webp" alt=""><span>Community</span></button></div><a class="cinema-credit" href="./photography.html">Concept scene &amp; photo credits</a>
+<div class="shell cinema-copy">
+<p class="edition-label">Port Harcourt · Rivers State, Nigeria</p>
+<h1 id="home-heading" class="cover-title"><span>Empowering Lives.</span> <em>Transforming <br>Communities.</em></h1>
+<p class="synopsis">Based in Port Harcourt, Victoria Educational and Welfare Foundation works with children, women, young people and families in Rivers State to expand access to education, support households through hardship and help people earn a living.</p>
+<div class="hero-choices"><a class="ticket" href="#programme-wheel">Explore our programmes<i aria-hidden="true"></i></a><a class="plain-link" href="./get-involved.html">Get involved</a></div></div>
+<div class="scene-caption" aria-live="polite"><p data-chapter-story="education">Beyond the classroom.</p><p data-chapter-story="welfare" hidden>When a family needs a hand.</p><p data-chapter-story="community" hidden>What would make a difference on your street?</p></div><div class="chapter-controls frames" role="group" aria-label="Choose a story" hidden><button type="button" data-chapter-button="education" aria-pressed="true"><img src="./assets/cinematic/courtyard.webp" alt=""><span>Education</span></button><button type="button" data-chapter-button="welfare" aria-pressed="false"><img src="./assets/editorial/welfare.webp" alt=""><span>Welfare</span></button><button type="button" data-chapter-button="community" aria-pressed="false"><img src="./assets/editorial/community.webp" alt=""><span>Community</span></button></div><a class="cinema-credit" href="./photography.html">Concept scene &amp; photo credits</a>
 </section>
+<section class="shell mission-grid home-purpose">
+<div><p class="edition-label">Who we are</p><h2>Our <em>story.</em></h2><p>In Port Harcourt, the cost of a school term and the income from a market stall can be closely connected. That’s why we plan our work with families, looking at what happens at home as well as in the classroom.</p><a class="plain-link" href="./about.html">Read our story</a></div>
+<div><p class="edition-label">Our purpose</p><h2>Our <em>vision.</em></h2><p>Our mission is to help people continue learning, meet essential needs and build livelihoods. Our vision is a Nigeria where family circumstances do not decide a child’s future.</p><a class="plain-link" href="./about.html#purpose">Mission and values</a></div></section>
 <section class="orbit" id="programme-wheel" aria-labelledby="orbit-title">
   <div class="orbit-sticky">
     <header class="shell orbit-head">
-      <div><p class="edition-label">In development · Applications closed</p><h2 id="orbit-title">Seven <em>programmes.</em></h2></div>
-      <a class="plain-link" href="./programmes/">Browse all seven</a>
+      <div><p class="edition-label">In development · Applications closed</p><h2 id="orbit-title">Eight <em>programmes.</em></h2></div>
+      <a class="plain-link" href="./programmes/">Browse all eight</a>
     </header>
-    <div class="orbit-window" aria-hidden="true"><div class="orbit-stage"><figure class="orbit-card theme-amber" style="--angle:0.000deg">
-<img src="./assets/editorial/learning.webp" alt="" loading="lazy"><figcaption>Education</figcaption></figure><figure class="orbit-card theme-olive" style="--angle:51.429deg">
-<img src="./assets/editorial/welfare.webp" alt="" loading="lazy"><figcaption>Welfare</figcaption></figure><figure class="orbit-card theme-rose" style="--angle:102.857deg">
-<img src="./assets/editorial/market-detail.webp" alt="" loading="lazy"><figcaption>Widows’ support</figcaption></figure><figure class="orbit-card theme-blue" style="--angle:154.286deg">
-<img src="./assets/editorial/youth.webp" alt="" loading="lazy"><figcaption>Youth</figcaption></figure><figure class="orbit-card theme-violet" style="--angle:205.714deg">
-<img src="./assets/threshold.webp" alt="" loading="lazy"><figcaption>Entrepreneurship</figcaption></figure><figure class="orbit-card theme-mint" style="--angle:257.143deg">
-<img src="./assets/editorial/digital.webp" alt="" loading="lazy"><figcaption>Digital literacy</figcaption></figure><figure class="orbit-card theme-rust" style="--angle:308.571deg">
-<img src="./assets/editorial/community.webp" alt="" loading="lazy"><figcaption>Community</figcaption></figure></div></div>
+    <div class="orbit-window" aria-hidden="true"><div class="orbit-stage"><figure class="orbit-card theme-amber" style="--angle:0deg"><img src="./assets/editorial/learning.webp" alt="" loading="lazy"><figcaption>Education</figcaption></figure>
+<figure class="orbit-card theme-olive" style="--angle:45deg"><img src="./assets/editorial/welfare.webp" alt="" loading="lazy"><figcaption>Welfare</figcaption></figure>
+<figure class="orbit-card theme-rose" style="--angle:90deg"><img src="./assets/editorial/youth.webp" alt="" loading="lazy"><figcaption>Women and girls</figcaption></figure>
+<figure class="orbit-card theme-blue" style="--angle:135deg"><img src="./assets/editorial/classroom.webp" alt="" loading="lazy"><figcaption>Youth</figcaption></figure>
+<figure class="orbit-card theme-violet" style="--angle:180deg"><img src="./assets/editorial/market-detail.webp" alt="" loading="lazy"><figcaption>Health</figcaption></figure>
+<figure class="orbit-card theme-mint" style="--angle:225deg"><img src="./assets/editorial/education.webp" alt="" loading="lazy"><figcaption>Children and families</figcaption></figure>
+<figure class="orbit-card theme-rust" style="--angle:270deg"><img src="./assets/editorial/digital.webp" alt="" loading="lazy"><figcaption>Technology</figcaption></figure>
+<figure class="orbit-card theme-amber" style="--angle:315deg"><img src="./assets/editorial/community.webp" alt="" loading="lazy"><figcaption>Community</figcaption></figure>
+</div></div>
     <div class="shell orbit-control">
       <div class="orbit-switch" aria-label="Turn the programme ring" hidden>
         <button type="button" data-orbit-step="-1" aria-label="Previous programme"><i aria-hidden="true"></i></button>
         <button type="button" data-orbit-step="1" aria-label="Next programme"><i aria-hidden="true"></i></button>
       </div>
-      <nav class="orbit-links" aria-label="Browse programmes"><a href="./programmes/educational-empowerment.html" class="orbit-choice" data-orbit-choice="0">Education</a><a href="./programmes/welfare-support.html" class="orbit-choice" data-orbit-choice="1">Welfare</a><a href="./programmes/support-for-widows.html" class="orbit-choice" data-orbit-choice="2">Widows’ support</a><a href="./programmes/youth-empowerment.html" class="orbit-choice" data-orbit-choice="3">Youth</a><a href="./programmes/tech-entrepreneurship.html" class="orbit-choice" data-orbit-choice="4">Entrepreneurship</a><a href="./programmes/digital-literacy.html" class="orbit-choice" data-orbit-choice="5">Digital literacy</a><a href="./programmes/community-development.html" class="orbit-choice" data-orbit-choice="6">Community</a></nav>
-      <a class="ticket orbit-open" href="./programmes/educational-empowerment.html" hidden>Open Education<i aria-hidden="true"></i></a>
+      <nav class="orbit-links" aria-label="Browse programmes"><a href="./programmes/education.html" class="orbit-choice" data-orbit-choice="0">Education</a>
+<a href="./programmes/social-protection.html" class="orbit-choice" data-orbit-choice="1">Welfare</a>
+<a href="./programmes/gender-equality.html" class="orbit-choice" data-orbit-choice="2">Women and girls</a>
+<a href="./programmes/youth-livelihoods.html" class="orbit-choice" data-orbit-choice="3">Youth</a>
+<a href="./programmes/health.html" class="orbit-choice" data-orbit-choice="4">Health</a>
+<a href="./programmes/child-protection.html" class="orbit-choice" data-orbit-choice="5">Children and families</a>
+<a href="./programmes/digital-inclusion.html" class="orbit-choice" data-orbit-choice="6">Technology</a>
+<a href="./programmes/community.html" class="orbit-choice" data-orbit-choice="7">Community</a>
+</nav>
+      <a class="ticket orbit-open" href="./programmes/education.html" hidden>Open Education<i aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
-<section class="project-editorial shell block-space" aria-labelledby="project-heading">
-  <figure class="project-photo">
-    <img src="./assets/editorial/classroom.webp" alt="An empty classroom with rows of desks facing a whiteboard" width="900" height="700" loading="lazy">
-  </figure>
-  <div class="project-text">
-    <p class="edition-label">Proposed education pilot</p>
-    <h2 id="project-heading">Stay in <em>School.</em></h2>
-    <p>For one pupil, it might be the bus fare. For another, the cost of exercise books. Our proposed pilot would ask families and schools what’s keeping a child out of class and agree on the help that would make a difference.</p>
-    <a class="press-link" href="./stay-in-school.html">See the project plan <span class="press-mark" aria-hidden="true"></span></a>
-  </div>
-</section>
-
-<section class="foundation-editorial" aria-labelledby="foundation-heading">
-  <div class="shell block-space foundation-inner">
-    <div>
-      <p class="edition-label">About VEWF</p>
-      <h2 id="foundation-heading">Our roots in <em>Rivers State.</em></h2>
-      <p>Victoria Educational and Welfare Foundation is based in Port Harcourt. Our first step is to hear from parents, teachers and local organisations about where families need help most.</p>
-      <a class="plain-link" href="./about.html#governance">Our mission and registration</a>
-    </div>
-    <div class="foundation-visual hero-art" aria-hidden="true">
-      <img src="./assets/threshold.webp" alt="" width="1040" height="1040" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="participate-editorial shell block-space" aria-labelledby="involved-heading">
-  <h2 id="involved-heading">Get <em>involved.</em></h2>
-  <div class="participate-grid">
-    <div><h3>Volunteer</h3><p>Share your time or skills as roles become available.</p><a class="plain-link" href="./get-involved.html#volunteer">Volunteering</a></div>
-    <div><h3>Partner</h3><p>Work with VEWF on programme design, delivery or funding.</p><a class="plain-link" href="./get-involved.html#partner">Partnerships</a></div>
-    <div><h3>Reach out</h3><p>Ask about a programme or get in touch with the foundation.</p><a class="plain-link" href="./contact.html">Contact VEWF</a></div>
-  </div>
-</section>
-
-<div class="shell concept-action"><a class="plain-link" href="./about.html#governance">CAC and SCUML registration</a> · <a class="plain-link" href="./impact.html">Impact reporting</a></div></main>
+<section class="project-editorial shell block-space">
+<figure class="project-photo"><img src="./assets/editorial/classroom.webp" alt="Classroom desks facing a blackboard" loading="lazy"></figure>
+<div class="project-text"><p class="edition-label">Upcoming projects</p><h2>Six <em>proposals.</em></h2><p>From helping a pupil return to class to preparing a school leaver for work, discover our six proposed projects and how you can contribute.</p><a class="ticket" href="./projects.html">Explore upcoming projects<i aria-hidden="true"></i></a></div></section>
+<section class="foundation-editorial"><div class="shell block-space foundation-inner"><div><p class="edition-label">How we create change</p><h2>We start by <em>listening.</em></h2><p>We listen to families, agree on priorities with local partners, plan practical support and follow up to learn what changed.</p><a class="plain-link" href="./about.html#leadership">The People Behind Our Purpose</a></div><div class="foundation-visual hero-art" aria-hidden="true"><img src="./assets/threshold.webp" alt="" loading="lazy"></div></div></section>
+<section class="shell block-space participate-editorial"><h2>News &amp; <em>resources.</em></h2><div class="participate-grid">
+<div><h3>Plan for school</h3><p>Use a one-page worksheet to budget for next term.</p><a class="plain-link" href="./resources.html#school">Get the worksheet</a></div>
+<div><h3>Prepare for work</h3><p>Put your skills and experience on paper with a first CV.</p><a class="plain-link" href="./resources.html#cv">Find the CV guide</a></div>
+<div><h3>Around Nigeria</h3><p>Read recent education and community news from national sources.</p><a class="plain-link" href="./updates.html">Read the news</a></div></div></section>
+<section class="closing-band"><div class="shell mission-grid"><div><h2>Get involved</h2><p>Share your time, teach a skill or plan a project with us.</p><a href="./get-involved.html#volunteer">Volunteer</a> · <a href="./get-involved.html#partner">Partner with us</a></div><div><h2>Community Letter</h2><p>Our planned monthly letter brings together opportunities, practical guides and project updates.</p><a href="./newsletter.html">About the letter</a></div></div></section>
+</main>
 <footer class="site-footer">
   <div class="shell footer-inner">
     <div class="footer-top">
-      <div><a class="brand" href="./" aria-label="Victoria Educational and Welfare Foundation home"><img src="./assets/mark.webp" width="43" height="43" alt=""><span><strong>Victoria</strong><small>Educational &amp; Welfare<br>Foundation</small></span></a><p>Port Harcourt, Rivers State, Nigeria<br>Incorporated Trustees · CAC IT 9981008</p></div>
+      <div><a class="brand" href="./" aria-label="Victoria Educational and Welfare Foundation home"><img src="./assets/mark.webp" width="43" height="43" alt=""><span><strong>Victoria</strong><small>Educational &amp; Welfare<br>Foundation</small></span></a><p>Empowering Lives. Transforming Communities.</p><p>Port Harcourt, Rivers State, Nigeria</p></div>
       <nav aria-label="Footer"><a href="./about.html">About</a><a href="./programmes/">Programmes</a><a href="./projects.html">Projects &amp; Impact</a><a href="./updates.html">News &amp; Resources</a><a href="./contact.html">Contact</a><a href="./get-involved.html">Get Involved</a></nav>
       <a class="text-link" href="#top">Back to top</a>
     </div>
-    <div class="footer-bottom"><p>Empowering People. Transforming Communities.</p><p><a href="./about.html#governance">Governance</a> · <a href="./impact.html">Impact reporting</a> · <a href="./photography.html">Image credits</a></p>© 2026 Victoria Educational and Welfare Foundation</div>
-  </div>
-</footer>
+    <div class="direct"><a href="mailto:vew.foundation@gmail.com"><b>Email</b><span>vew.foundation@gmail.com</span></a><a href="tel:+2347031666190"><b>Call</b><span>+234 703 166 6190</span></a><a href="https://wa.me/2349041193132"><b>WhatsApp</b><span>+234 904 119 3132</span></a><a href="https://www.linkedin.com/company/victoria-educational-and-welfare-foundation/home/"><b>LinkedIn</b><span>Victoria Educational and Welfare Foundation</span></a></div><div class="footer-bottom"><p><a href="./faq.html">FAQs</a> · <a href="mailto:vew.foundation@gmail.com?subject=Accessible%20format%20request">Request an accessible format</a> · <a href="./concerns.html">Safety concerns</a> · <a href="./impact.html">Impact</a> · <a href="./resources.html">Free resources</a> · <a href="./newsletter.html">Community Letter</a> · <a href="./photography.html">Image credits</a></p>© 2026 Victoria Educational and Welfare Foundation</div></div><a class="quick-chat" href="https://wa.me/2349041193132" aria-label="General questions on WhatsApp. Keep private and medical details out of chat.">WhatsApp</a></footer>
 </body>
 </html>

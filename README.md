@@ -4,7 +4,7 @@ Public-facing website prototype for the Victoria Educational and Welfare Foundat
 
 ## Preview locally
 
-Run `python -m http.server 3000` from this directory and visit `http://localhost:3000/`. The static site includes its built assets, so a Node installation is only needed to rebuild the animation bundle.
+Run `npm ci`, then `npm run build:vercel` and `python -m http.server 3000 --directory dist` and visit `http://localhost:3000/`. The build generates the public search index.
 
 ## Edit the homepage animation
 
@@ -14,6 +14,6 @@ The homepage renders the sculpture in the browser using Three.js. The source is 
 - Regenerate the model with `blender --background --python src/sculpture.py`.
 - The static hero artwork loads for visitors on reduced-motion or data-saving settings and when WebGL is unavailable.
 
-## Prototype status
+## Edition 3
 
-Programme availability is displayed on each programme page. Contact and volunteer enquiries generate a draft on the visitor’s device. A verified public inbox and submission backend are needed for live enquiries.
+The public site uses direct contact links. Email actions open the visitor’s mail client. No server collects submissions or newsletter sign-ups. See [release status](RELEASE.md) for scope and outstanding work. PHASE-2.md is the earlier planning baseline.

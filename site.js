@@ -247,3 +247,29 @@ if (filterBar) {
     }
   });
 }
+
+function openQuestion() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item?.matches('.questions details')) item.open = true;
+}
+openQuestion();
+addEventListener('hashchange', openQuestion);
+const sharing = document.querySelector('.share');
+if (sharing) {
+  const url = new URL(location.pathname, 'https://ngo-website-iota-ten.vercel.app').href;
+  const title = document.title;
+  const native = sharing.querySelector('[data-native]');
+  const status = sharing.querySelector('[role=status]');
+  sharing.querySelector('[data-wa]').href = 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url);
+  sharing.querySelector('[data-in]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+  if(navigator.share) {
+    native.hidden = false;
+    native.onclick = () => navigator.share({title,url}).catch(e=>{
+      if(e.name!=='AbortError')status.textContent='Use Copy link to share this page.';
+    });
+  }
+  sharing.querySelector('[data-copy]').onclick = async () => {
+    try {await navigator.clipboard.writeText(url); status.textContent='Link copied.'}
+    catch {status.textContent=url}
+  };
+}
