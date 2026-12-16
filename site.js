@@ -127,7 +127,19 @@ const orbit = document.querySelector('.orbit');
 const reduceOrbitMotion = matchMedia('(prefers-reduced-motion: reduce)');
 if (orbit) {
   // Short landscape screens cannot fit the sticky controls and the ring together.
-  const compactOrbit = matchMedia('(max-height: 599px)');
+  const compactOrbit = matchMedia('(max-height: 675px)');
+  const windowEl = orbit.querySelector('.orbit-window');
+  const notes = orbit.querySelector('.dial-notes p');
+  const descriptions = [
+    'What would help a pupil return next term?',
+    'How can a family cover the essentials?',
+    'Mentorship for girls and livelihoods for women',
+    'Practical training for a first job or business',
+    'Preparing for a clinic visit and finding care',
+    'Making home and school safer for children',
+    'Everyday skills for learning and working online',
+    'Choosing local priorities with residents'
+  ];
   const stage = orbit.querySelector('.orbit-stage');
   const sticky = orbit.querySelector('.orbit-sticky');
   const controls = orbit.querySelector('.orbit-switch');
@@ -157,6 +169,12 @@ if (orbit) {
       const colour = getComputedStyle(stage.children[active]).getPropertyValue('--theme');
       orbit.style.setProperty('--chapter-ink', colour);
       const link = links[active];
+      orbit.querySelector('.counter').textContent = '0' + (active+1) + ' / 08';
+      notes.textContent = descriptions[active];
+      if (!reduceOrbitMotion.matches) {
+        notes.getAnimations().forEach(a=>a.cancel());
+        notes.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+      }
       for (const item of links) {
         if (item === link) item.setAttribute('aria-current', 'true');
         else item.removeAttribute('aria-current');
@@ -178,6 +196,36 @@ if (orbit) {
     window.scrollTo({ top: top + travel * index / (links.length - 1), behavior: 'smooth' });
   }
 
+  // Reflect horizontal dragging into the same scroll position used by the keyboard and buttons.
+  let drag;
+  windowEl.addEventListener('pointerdown', e=>{
+    if(!orbit.classList.contains('is-animated') || e.button!==0 || !e.isPrimary) return;
+    const {top,travel}=measure();
+    drag={id:e.pointerId,x:e.clientX,start:Math.min(top+travel,Math.max(top,scrollY)),top,travel};
+    windowEl.setPointerCapture(e.pointerId);
+  });
+  windowEl.addEventListener('pointermove', e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    const diff=drag.x-e.clientX;
+    if(Math.abs(diff)<6 && !drag.moved) return;
+    drag.moved=true;
+    const step=drag.travel/(links.length-1);
+    window.scrollTo({top:Math.min(drag.top+drag.travel,Math.max(drag.top,drag.start+diff*step/stage.offsetWidth)),behavior:'instant'});
+  });
+  windowEl.addEventListener('pointercancel',()=>{drag=null});
+  windowEl.addEventListener('pointerup',e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    if(drag.moved) {
+      const step=drag.travel/(links.length-1);
+      window.scrollTo({top:drag.top+Math.round((scrollY-drag.top)/step)*step,behavior:'smooth'});
+    } else {
+      const card=document.elementFromPoint(e.clientX,e.clientY)?.closest('.orbit-card');
+      const index=Array.from(stage.children).indexOf(card);
+      if(index===active && index>=0) links[index].click();
+      else if(index>=0) advance(index-active);
+    }
+    drag=null;
+  });
   function updateOrbitMode() {
     const useRing = !reduceOrbitMotion.matches && !compactOrbit.matches;
     orbit.classList.toggle('is-animated', useRing);
@@ -214,8 +262,17 @@ if (cinema && !matchMedia('(prefers-reduced-motion: reduce)').matches && !naviga
     cinema.classList.remove('has-motion');
     video.remove();
   }, { once: true });
-  cinema.append(video);
-  video.play().catch(() => video.remove());
+  const playOnce = () => {
+    if(reduceOrbitMotion.matches) return;
+    cinema.append(video);
+    video.play().catch(() => video.remove());
+  };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){near.disconnect();playOnce()}
+    },{threshold:.2});
+    near.observe(cinema);
+  } else playOnce();
 }
 
 // Reveal each spread once, keeping the document readable without scripting.
@@ -272,4 +329,40 @@ if (sharing) {
     try {await navigator.clipboard.writeText(url); status.textContent='Link copied.'}
     catch {status.textContent=url}
   };
+}
+
+const folio=document.querySelector('.folio-body');
+if(folio){
+  const prints=[...folio.querySelectorAll('img')];
+  const rows=[...folio.querySelectorAll('a')];
+  let shown=0;
+  function select(index){
+    if(index===shown)return;
+    prints.forEach((print,i)=>{
+      print.classList.toggle('front',i===index);
+      print.classList.toggle('behind',i===shown);
+      rows[i].classList.toggle('current',i===index);
+    });
+    shown=index;
+  }
+  prints[1].classList.add('behind');
+  rows[0].classList.add('current');
+  rows.forEach((row,i)=>{
+    row.addEventListener('pointerenter',()=>select(i));
+    row.addEventListener('focus',()=>select(i));
+  });
+  if(!reduceOrbitMotion.matches && 'IntersectionObserver' in window){
+    const show=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting) continue;
+        entry.target.classList.add('unpack');
+        show.unobserve(entry.target);
+      }
+    },{rootMargin:'0px 0px -6%'});
+    document.querySelectorAll('.arch-photo,.arch-copy,.purpose-note,.folio-images,.dispatches>div>a,.folio-body nav a').forEach(el=>{
+      const index=Array.from(el.parentElement.children).indexOf(el);
+      el.style.setProperty('--stagger',Math.min(index*65,260)+'ms');
+      show.observe(el);
+    });
+  }
 }

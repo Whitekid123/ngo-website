@@ -4,7 +4,7 @@ The public website uses the existing Vercel production address. Source documents
 
 ## Deployment checks
 
-Run the build from README.md. Confirm every contact link, all eight wheel destinations, the programme filters, six projects, six worksheet downloads, FAQ links, reduced motion and search. Check 320, 375, 768, 1024 and 1440 CSS pixels. Test the production hostname in a signed-out browser. A working link does not establish that a human monitors an inbox. To roll back this release, redeploy the earlier production commit a07a6c0 or revert this release in Git.
+Run the build from README.md. Confirm every contact link, all eight wheel destinations, the programme filters, six projects, six worksheet downloads, FAQ links, reduced motion and search. Check 320, 375, 768, 1024 and 1440 CSS pixels. Test the production hostname in a signed-out browser. A working link does not establish that a human monitors an inbox. To roll back this release, redeploy the earlier production commit 97c4b0f or revert this release in Git.
 
 ## Companion feature register
 
@@ -30,7 +30,7 @@ Public means available as static content or a client-side action. Partial descri
 | 16 | Our partners | Planned | Requires separate development and approval. |
 | 17 | Foundation timeline | Partial | Public timeline limited to supported milestones. |
 | 18 | How we work | Public | Approach and school example on About. |
-| 19 | Sustainable Development Goals | Planned | Requires separate development and approval. |
+| 19 | Sustainable Development Goals | Public | Proposed links to Goals 4, 5 and 8 with rationales, questions and official sources. |
 | 20 | Frequently asked questions | Public | Grouped disclosure links at faq.html. |
 | 21 | Photo gallery | Planned | Requires separate development and approval. |
 | 22 | Video gallery | Planned | Requires separate development and approval. |
@@ -41,7 +41,7 @@ Public means available as static content or a client-side action. Partial descri
 | 27 | Digital resource library | Partial | Six one-page worksheets and HTML alternatives. No staff uploads. |
 | 28 | Website search | Public | Build-time public index with topic search and section filters. |
 | 29 | WhatsApp integration | Public | General contact and desktop shortcut. Suppressed on concerns. |
-| 30 | Social sharing | Partial | Native and copy options with WhatsApp and LinkedIn. No custom social previews. |
+| 30 | Social sharing | Partial | Native and copy options with WhatsApp and LinkedIn. Page-specific canonical and social previews configured. External preview caches may vary. |
 | 31 | Privacy policy | Planned | Requires separate development and approval. |
 | 32 | Child safeguarding policy | Planned | Requires separate development and approval. |
 | 33 | Volunteer code of conduct | Planned | Requires separate development and approval. |
@@ -65,7 +65,7 @@ Public means available as static content or a client-side action. Partial descri
 | 51 | Newsletter management | Closed | Issue preview only. Provider verification, consent records, confirmation and unsubscribe are pending. |
 | 52 | Gallery management | Planned | Requires authenticated staff services, access controls and operational testing. |
 | 53 | Event management | Planned | Requires authenticated staff services, access controls and operational testing. |
-| 54 | Leadership management | Partial | Trustee oversight only. Personal profiles require approved biographies and portraits. |
+| 54 | Leadership management | Planned | Trustee oversight only. Personal profiles require approved biographies and portraits. |
 | 55 | Enquiry management | Planned | Requires authenticated staff services, access controls and operational testing. |
 | 56 | Impact management | Planned | Requires authenticated staff services, access controls and operational testing. |
 | 57 | Staff accounts and permissions | Planned | Requires authenticated staff services, access controls and operational testing. |

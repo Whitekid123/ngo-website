@@ -1,3 +1,4 @@
+import { publishMetadata } from './public-metadata.mjs';
 import { cp, mkdir, readdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -33,3 +34,4 @@ for(const dir of ['', 'programmes/', 'projects/']){
   }
 }
 await writeFile(new URL('search-index.json',output), JSON.stringify(records));
+await publishMetadata(output,records);

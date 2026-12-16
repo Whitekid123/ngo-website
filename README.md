@@ -17,3 +17,5 @@ The homepage renders the sculpture in the browser using Three.js. The source is 
 ## Edition 3
 
 The public site uses direct contact links. Email actions open the visitor’s mail client. No server collects submissions or newsletter sign-ups. See [release status](RELEASE.md) for scope and outstanding work. PHASE-2.md is the earlier planning baseline.
+
+See [design review and verification](DESIGN-REVIEW.md) for the public website changes and limitations.

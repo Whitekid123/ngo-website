@@ -1,0 +1,96 @@
+/* Photographic spreads shared by the story and contact pages. */
+.path-frame{position:relative;overflow:hidden;background:#c8c8a7;isolation:isolate}
+.path-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:is(.pathway,.vewf-about) .ticket{
+ display:inline-flex;justify-content:center;align-items:center;
+ line-height:1.25;min-height:50px;padding:13px 25px;border-radius:1px;
+ font-weight:670;font-size:1rem;text-align:center;
+ background-size:100% 0%;background-repeat:no-repeat;background-position:bottom;
+ background-image:linear-gradient(var(--ticket-text),var(--ticket-text));
+ transition:background-size .45s var(--silk),color .38s,border-color .35s
+}
+:is(.pathway,.vewf-about) .ticket:is(:hover,:focus-visible){background-color:var(--ticket-color);background-size:100% 100%;color:var(--ticket-color);border-color:var(--ticket-color)}
+.pathway h1,.reach h1{font:660 clamp(4rem,10.4vw,11.6rem)/.93 var(--display);letter-spacing:-.064em;word-spacing:0;margin-block:1rem 1.6rem}
+.pathway h1 em,.reach h1 em{display:block}
+.pathway em,.reach em{color:#96351d}
+.pathway p:not(.edition-label),.letterhead p:not(.edition-label){font-size:clamp(1rem,1.32vw,1.28rem);line-height:1.55;max-width:45ch;text-wrap:pretty}
+.pathway h2{font-size:clamp(3.4rem,6.1vw,7.4rem);line-height:.98;letter-spacing:-.05em;margin:1rem 0 1.3rem;text-wrap:balance}
+.invite,.invitation,.fund-note .shell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;align-items:center}
+.invite{padding-block:clamp(3rem,6.8vw,8rem)}
+.invite-nav{display:flex;gap:.3rem 1.1rem;flex-wrap:wrap;margin:1.7rem 0 1.1rem}
+.invite-nav a{font:660 1.12rem/1.25 var(--display);padding:10px 0;text-decoration:none;border-bottom:2px solid #a74124}
+.invite-nav a:hover{color:#a74124}
+.invite-print{position:relative;aspect-ratio:1.18}
+.invite-print .path-frame{position:absolute;box-shadow:0 1.3vw 3vw #3c2b1330;outline:solid .48vw #fffaf1}
+.invite-print .path-frame:first-child{inset:1% 3% 7% 32%;rotate:5deg}
+.invite-print .path-frame:nth-child(2){inset:45% 52% 1% 2%;rotate:-9deg}
+.postmark{position:absolute;left:8%;top:2%;width:29%;rotate:-14deg;overflow:visible}
+.postmark text{fill:currentColor;font:680 13px/1 var(--display);letter-spacing:.14em}
+.mail-note{padding:1.45rem 0;background:#143728;color:#fff8ed}
+.mail-note .shell{display:flex;justify-content:flex-start;gap:.5rem 2rem;flex-wrap:wrap}
+.mail-note a,.fund-note .plain-link{color:#ffcf70;text-underline-offset:.3em}
+.invitation{padding-block:clamp(2.5rem,6vw,6rem);border-bottom:1px solid #a6af9f;scroll-margin-top:1.5rem}
+.invitation .path-frame{height:clamp(24rem,37vw,35rem)}
+.invitation:nth-child(even) .path-frame{order:2}
+.invitation:first-child .path-frame,.invitation:last-child .path-frame{border-radius:50% 50% 0 0/65% 65% 0 0}
+.invitation-copy>div,.fund-note .shell>div{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.invitation-copy>div{margin-top:1.5rem}
+.invitation-copy .ticket{--ticket-color:#12382c;--ticket-text:#ffcf70}
+.fund-note{padding-block:clamp(2.5rem,6vw,6rem);background:#102e24;color:#fff7e4}
+.fund-note em{color:#ffcf70}
+.fund-note .shell p{width:100%}
+/* Contact */
+.address{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;padding-block:clamp(2.5rem,5vw,5rem)}
+.letterhead{align-self:end}
+.reach h1{font-size:clamp(4rem,8.6vw,10rem)}
+.local-time{display:flex;gap:.42rem;align-items:center;font-size:.88rem;margin-top:1rem;flex-wrap:wrap}
+.local-time span{border:1.8px solid currentColor;width:1.5rem;height:1.5rem;border-radius:50%;position:relative}
+.local-time span:after,.local-time span:before{content:"";position:absolute;bottom:50%;left:calc(50% - 1px);width:2px;height:40%;transform-origin:bottom center;background:currentColor;rotate:var(--minute)}
+.local-time span:before{height:27%;rotate:var(--hour)}
+.local-time time{font-variant-numeric:tabular-nums;font-weight:650}
+.contact-picture{grid-column:2;grid-row:1/3;border-radius:50% 50% 0 0 / 38% 38% 0 0;min-height:500px}
+.contact-picture img{object-position:35% center}
+.channel-list{min-width:0;margin-top:1.8rem}
+.channel{display:flex;align-items:center;border-top:1px solid #b5bbac;gap:.7rem}
+.channel>a{display:grid;grid-template-columns:minmax(6rem,30%) 1fr;gap:.8rem;flex:auto;align-items:baseline;padding:1.2rem 0;text-decoration:none}
+.channel b{font:670 clamp(1.2rem,1.74vw,1.85rem)/1.1 var(--display);letter-spacing:-.03em}
+.channel>a span{overflow-wrap:anywhere;line-height:1.4}
+.channel>a:hover span{text-decoration:underline;text-underline-offset:.25rem}
+.channel button{background:none;padding:.65rem .15rem;border:none;color:#923d1f;font-weight:680;font-size:.88rem;min-height:44px}
+.channel button:hover{text-decoration:underline}
+.safety-note{border-top:1px solid #b5bbac;padding-top:1rem;font-size:.95rem}
+.contact-next{display:flex;gap:.55rem 1.35rem;flex-wrap:wrap;margin-top:1rem}
+.contact-next a{font-weight:650;text-underline-offset:.22rem}
+@media(max-width:1090px){.channel>a{grid-template-columns:1fr;gap:.35rem;padding:1rem 0}}
+@media(max-width:760px){
+ .invite,.invitation,.fund-note .shell,.address{grid-template-columns:minmax(0,1fr)}
+ .pathway h1,.reach h1{font-size:17vw}
+ .pathway h2{font-size:min(13.5vw,5rem)}
+ .invite{gap:2.5rem}
+ .invite-print{margin:0 auto;width:min(92%,420px)}
+ .invitation .path-frame{height:auto;aspect-ratio:1.5}
+ .invitation:nth-child(even) .path-frame{order:0}
+ .fund-note .shell{gap:0}
+ .contact-picture{grid-area:3/1;min-height:0;aspect-ratio:1.4;border-radius:0;margin-top:2rem}
+ .channel>a{padding:.85rem 0}
+ .reach h1 em{display:inline}
+ .reach h1{font-size:13vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes path-uncover{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+ @keyframes path-print{from{opacity:0;transform:rotate(-12deg) translate(8%,8%) scale(.96)}}
+ @keyframes path-mark{from{transform:rotate(-40deg) scale(1.4);opacity:0}40%{transform:rotate(3deg) scale(.91);opacity:1}}
+ .invite-print .path-frame{animation:path-print .95s var(--silk) backwards}
+ .invite-print .path-frame:nth-child(2){animation-delay:.18s}
+ .invite-print .postmark{animation:path-mark .72s .46s var(--silk) backwards}
+ .contact-picture.is-seen img{animation:path-uncover .95s var(--silk) both}
+ .channel.is-seen{animation:title-arrive .7s var(--silk) backwards}
+ .channel:nth-child(2){animation-delay:.08s}.channel:nth-child(3){animation-delay:.16s}.channel:nth-child(4){animation-delay:.24s}
+ @supports(animation-timeline:view()){
+  .invitation .path-frame img,.vewf-about .path-frame img{scale:1.18;animation:photo-pan linear both;animation-timeline:view()}
+  @keyframes photo-pan{from{translate:0 -7%}to{translate:0 7%}}
+ }
+}
+
+@media(min-width:961px){.mail-note .shell{padding-right:95px}}
+@media(max-width:460px){.invite-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .5rem}.invite-nav a{font-size:1rem}}

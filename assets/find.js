@@ -27,8 +27,11 @@
       const p=document.createElement('p');
       a.href=r.path;
       a.textContent=r.title;
-      p.textContent=r.type+' · '+r.summary;
-      item.append(a,p);
+      const section=document.createElement('span');
+      section.className='edition-label';
+      section.textContent=r.type;
+      p.textContent=r.summary;
+      item.append(section,a,p);
       results.append(item);
     }
     status.textContent=filtered.length?filtered.length+(filtered.length===1?' result':' results'):'No matches. Try fewer words or clear the filters.';
