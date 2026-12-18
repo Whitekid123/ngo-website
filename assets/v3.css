@@ -268,3 +268,18 @@ h1,h2,h3{text-wrap:balance}
  .home .film-strip{bottom:34px}
  .home .cinema-copy{padding-bottom:176px}
 }
+
+/* Frame the market and celebration separately from the opening portrait. */
+.home .cinema{background-color:#041f17}
+.home .cinema [data-chapter-photo=welfare] img{object-position:30% 39%}
+.home .cinema [data-chapter-photo=community] img{object-position:44% 30%}
+@media(min-width:901px){
+ .home .cinema [data-chapter-photo]:not([data-chapter-photo=education]){
+  left:auto;width:60%;mask-image:linear-gradient(90deg,transparent,#000 29%)
+ }
+}
+@media(max-width:900px){
+ .home .cinema:after{background:linear-gradient(#041f17a8,transparent 14%,transparent 28%,#041f17bf 43%,#041f17 73%)}
+ .home .cinema [data-chapter-photo=welfare] img{height:65%;object-position:30% 50%}
+ .home .cinema [data-chapter-photo=community] img{height:63%}
+}

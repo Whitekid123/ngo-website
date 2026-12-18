@@ -123,3 +123,12 @@
  @keyframes heading-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 }
 @media print{.story .intent{position:static}.story-header nav{display:none}}
+
+.story-shot img[src$="education-full.webp"]{object-position:50% 75%}
+.story-shot img[src$="digital-full.webp"]{object-position:34% center}
+.story-shot img[src$="learning-full.webp"]{object-position:50% 56%}
+@media(max-width:720px){
+ .project .story-shot{height:85vw;max-height:560px}
+ .project .story-shot img{object-position:center 15%}
+ .story-shot img[src$="learning-full.webp"]{object-position:center 41%}
+}

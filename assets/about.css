@@ -58,3 +58,19 @@
  .approach li.is-seen:before{animation:title-arrive .68s var(--silk) backwards}
  .approach li:nth-child(2):before{animation-delay:.09s}.approach li:nth-child(3):before{animation-delay:.18s}.approach li:nth-child(4):before{animation-delay:.27s}
 }
+
+/* Keep the graduate clear of the headline and preserve room for her book. */
+.vewf-about .feature-cover{background:#06251c}
+.vewf-about .feature-cover img{left:auto;width:55%;object-position:50% 49%}
+.vewf-about .feature-cover:after{background:linear-gradient(90deg,#06251c 45%,transparent 65%)}
+.vewf-about .feature-cover h1{font-size:clamp(3rem,7.6vw,9rem)}
+.vewf-about .feature-cover .shell>p:not(.edition-label){max-width:min(39ch,43vw)}
+.journey-photo{aspect-ratio:2.55}
+@media(max-width:700px){
+ .vewf-about .feature-cover img{width:100%;height:clamp(320px,88vw,450px);object-position:50% 43%}
+ .vewf-about .feature-cover:after{height:clamp(320px,88vw,450px);background:linear-gradient(transparent 65%,#06251c)}
+ .vewf-about .feature-cover .shell{padding-block:clamp(290px,80vw,410px) 40px}
+ .vewf-about .feature-cover h1{font-size:13vw}
+ .vewf-about .feature-cover .shell>p:not(.edition-label){max-width:39ch}
+ .journey-photo{aspect-ratio:1.3}
+}

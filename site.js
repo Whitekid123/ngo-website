@@ -74,7 +74,8 @@ if (chapterControls) {
     try {
       await image.decode();
     } catch {
-      // The selected story remains available if its photo cannot be decoded.
+      // Leave the last loaded photograph visible if the next request fails.
+      if (!image.naturalWidth) return;
     }
     if (requested !== request) return;
 
